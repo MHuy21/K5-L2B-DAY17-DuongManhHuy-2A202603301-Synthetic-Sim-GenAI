@@ -304,6 +304,31 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ## Tổng kết cả lô
 
-- 3 vấn đề lặp lại nhiều nhất: 
-- Tình huống còn thiếu: 
-- Đề xuất kịch bản cho lần chạy sau: 
+- 3 vấn đề lặp lại nhiều nhất:
+  1. **Bố cục lặp và người chính không bao giờ bị che.** 30/30 ảnh cùng một bus Fuso Rosa trắng nằm ngang (rộng 492–726 px trên 960) và cùng một mẫu người mặc đồ nâu ở giữa camera và bus. Visibility của người chính ≥ 0,999 ở cả 30 ảnh, cao 113–163 px. Chỉ 2/30 ảnh (16, 28) thấy người thứ hai, và cả hai người đó đứng ở vỉa hè chứ không khuất sau xe buýt. Lô chỉ có ca "đã lộ hoàn toàn", thiếu đúng ca nguy hiểm mà S-01 nhắm tới.
+  2. **Giao thông gần như không xuất hiện trong ảnh.** Danh sách đối tượng có 322 lượt `car` nhưng chỉ 14 box (4 %), trong đó 8 box nên lọc vì vis < 0,2 hoặc có cạnh < 20 px (ảnh 05, 07 #7, 08, 13 #2, 21 #2, 25 #2, 26, 30). Còn 6/30 ảnh có xe con dùng được (04, 07, 13, 14, 21, 25). Xe thả tự do trên cả bản đồ và bus che gần hết nền, nên giá trị "tối đa 40 xe, 20 người" không bảo đảm mật độ trước camera.
+  3. **Thời tiết, ánh sáng và vị trí đặt vật không đạt yêu cầu.** Không ảnh nào thấy rõ hạt mưa bằng mắt thường, chỉ có mặt đường ẩm. 20/30 ảnh có độ sáng trung bình ≥ 85/255 nên giống chiều nhiều mây hơn chập tối; chỉ ảnh 24, 25, 27 thật sự tối. Ba ảnh trong hầm (08, 22, 24) không thể có "đêm mưa". Ít nhất 9 ảnh bus nằm lên hoặc chạm vỉa, dải phân cách, bãi cỏ (02, 04, 05, 09, 10, 15, 16, 18, 23), trong đó ảnh 02 bus đâm xuyên cây và ảnh 10, 15, 23 lốp lún.
+
+  Về nhãn: box, `instance/` và `class/` khớp nhau 30/30 ảnh, box sát mask, không thấy vật nào bị thiếu nhãn. Chỉ số visibility cần dùng kèm diện tích và độ tương phản: ảnh 26 có `car` vis 1,00 nhưng chỉ 27 px, ảnh 24 và 27 có người vis 1,00 nhưng gần như không nhìn thấy.
+
+- Tình huống còn thiếu:
+  - Người ló ra một phần từ sau bus (visibility 0,2–0,7): hiện 0/30.
+  - Trẻ em, nhóm nhiều người, người mặc áo mưa hoặc cầm ô, người chạy.
+  - Bus dừng song song lề ở trạm; nhiều loại, màu và hướng bus.
+  - Xe con che một phần 40–60 % (hiện chỉ có ảnh 21 và 25), xe ngược chiều bật đèn pha, xe hai bánh.
+  - Mưa to nhìn thấy hạt, sương dày, ngược sáng, ngày mưa.
+  - Khung hình không có bus hoặc không có người làm mẫu âm (30/30 ảnh đều có cả hai).
+
+- Đề xuất kịch bản cho lần chạy sau:
+
+  | Tham số | Hiện tại | Đề xuất | Lý do |
+  |---|---|---|---|
+  | Mưa / độ ướt | mưa 42 | mưa 60–90; `wetness` 80; `precipitation_deposits` 60–90; tắt ở điểm có mái che | Hạt mưa không thấy, ảnh 08 và 22 có nước trong hầm |
+  | Mặt trời, phơi sáng | −8° | −12° đến −15°, khóa exposure, loại ảnh có độ sáng ngoài khoảng 35–75 | 20/30 ảnh sáng ≥ 85 |
+  | Sương | 12 | 10 / 30 / 60 theo ba nhóm | Thiếu đa dạng tầm nhìn |
+  | Bus | một mẫu, ngang đường, 10–12 m | ≥ 3 mẫu hoặc màu; 60 % dừng song song lề, 40 % chéo 20–45°; cách 10–20 m | Bus choán 51–76 % bề ngang ảnh |
+  | Hợp lệ khi spawn | không kiểm | Cả bốn bánh trên làn `Driving`, không giao cây, trụ, vỉa; chờ 10 tick rồi mới chụp | Ít nhất 9 ảnh sai vị trí, ảnh 14 người lơ lửng |
+  | Người chính | một mẫu, lộ hết | ≥ 8 mẫu (có trẻ em), đi/chạy, hai hướng; chụp chuỗi với visibility mục tiêu 0,1–0,3 / 0,3–0,6 / 0,6–1,0 mỗi nhóm 1/3 | 0/30 ảnh người bị che |
+  | Mật độ | tối đa 40/20 toàn bản đồ | Tối thiểu 4 xe và 3 người **có pixel** trong khung, lệch khỏi bus ≥ 1,5 m | 4 % lượt `car` có box |
+  | Điểm spawn | khu tường đá và hầm lặp lại | Tối đa 2 frame mỗi khu, thêm Town10HD | Nền ảnh 13 và 30, 20 và 26, 12 và 28 gần trùng |
+  | Lọc nhãn | không có | Bỏ box < 20×20 px hoặc vis < 0,2; gắn cờ `truncated`, tương phản thấp; giữ người vis thấp để đánh giá riêng | 8/14 box `car` không dùng được |
