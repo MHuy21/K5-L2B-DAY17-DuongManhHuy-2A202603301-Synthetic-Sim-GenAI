@@ -208,9 +208,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn a3cc7d29.png](../labels_carla/overlay/a3cc7d29.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Ngã tư có đèn đỏ bên phải, cầu cạn vàng và nhà mờ sương phía sau. Xe sedan xanh đậm bật đèn pha ló nửa đầu ở sau đuôi bus, vệt đèn cháy trắng trên đường ở góc trái. Người đi sang phải trước bánh sau. Đây là một trong vài ảnh có xe con, người và bus cùng rõ; mặt đường có vệt bóng nhưng không thấy hạt mưa.
+- Nhận xét nhãn: `car` #4 (129×77, vis 0,58) là mức che một nửa hiếm gặp, box sát, kể cả phần bánh lộ dưới đuôi bus: rất nên giữ. `car` #2 (6×2, 9 px, vis 0,001) là nhiễu giữa người và bánh sau: phải lọc. `person` #3 (54×154) sát.
+- Cần cải thiện kịch bản: Nhân rộng bố cục này với nhiều mức che của xe #4 (25 %, 50 %, 75 %). Danh sách chỉ có 3 xe, 1 người ở một ngã tư lớn: thêm xe chờ đèn đỏ ở làn trái.
 
 ## 22. aa16401a.png
 
@@ -218,9 +218,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn aa16401a.png](../labels_carla/overlay/aa16401a.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Trong hầm đường bộ, trụ bê tông lớn bên trái che đuôi bus và một phần làn. Người đi sang phải trước hông bus, bánh trước ngay phía sau người. Đèn tuýp trần bên phải chiếu tối dần về trái. Mặt đường có vài vũng nhỏ cạnh bánh trước dù có mái che; không có mưa, không có xe khác. Bối cảnh đi lệch khỏi "đêm mưa ngoài trời".
+- Nhận xét nhãn: `bus` #1 (552×249, vis 0,862): box bắt đầu đúng mép trụ (x = 230), không kéo phần đuôi bị che, đúng quy ước phần nhìn thấy. `person` #3 (44×137, vis 1,00) sát dù áo tối (độ sáng 35). 14 `car` null, khớp ảnh.
+- Cần cải thiện kịch bản: Tách thành kịch bản hầm với mưa 0. Trụ là vật che tốt: cho người đi ra từ sau trụ để có visibility 0,3–0,7; hiện người đứng ngay giữa khoảng trống nên trụ không tạo ca khó.
 
 ## 23. b5167bd2.png
 
@@ -228,9 +228,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn b5167bd2.png](../labels_carla/overlay/b5167bd2.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Sáng nhất lô (độ sáng 114), nhìn như ban ngày dưới cầu cạn vàng, mặt tiền kính và gạch đỏ bên phải. Bánh trước bus nằm trên vỉa hè, đáy lốp phẳng do lún. Người đi sang phải giữa hai bánh. Đường ướt có phản chiếu mờ, ghế và hàng rào xanh ở trái. Sai thời điểm rõ nhất so với mặt trời −8°.
+- Nhận xét nhãn: `person` #3 (49×153, vis 1,00) tương phản cao, box sát. `bus` #1 (683×282, vis 0,984) đúng, trừ việc đáy bánh trước bị vỉa cắt do lún. 1 `car` null. Gương của bus nằm trước mặt tiền gạch vẫn được mask đầy đủ.
+- Cần cải thiện kịch bản: Kiểm tra phơi sáng tự động và đèn dưới cầu: khóa exposure hoặc giảm đèn để độ sáng trung bình về khoảng 50–70. Dời bus sang trái 2 m cho cả bốn bánh xuống lòng đường.
 
 ## 24. ba18d40f.png
 
@@ -238,9 +238,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn ba18d40f.png](../labels_carla/overlay/ba18d40f.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Hầm rất tối. Trụ bê tông chắn phần giữa thân bus, người chính đứng trước chân trụ nhưng áo nâu trùng màu bê tông nên gần như vô hình; phải nhìn kỹ mới thấy đầu và tay áo. Cột hầm nối dài ra phía phải. Đây là ca nguy hiểm nhất lô về khả năng nhìn, dù không phải do mưa.
+- Nhận xét nhãn: `person` #3 (53×150) ghi vis 1,00 nhưng độ sáng trong mask chỉ 5/255: visibility tính theo hình học nên không phản ánh độ khó. Nên giữ, kèm cờ "low contrast". `bus` #1 (628×274, vis 0,66) bị trụ chia làm hai mảng, box bao cả phần trụ ở giữa (fill 0,52).
+- Cần cải thiện kịch bản: Giữ một ít ảnh dạng này. Thêm đèn pha ego hoặc đèn hầm để độ sáng người lên khoảng 20–40, và lưu thêm chỉ số tương phản người/nền để lọc tự động thay vì chỉ dùng visibility.
 
 ## 25. cac46a37.png
 
@@ -248,9 +248,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn cac46a37.png](../labels_carla/overlay/cac46a37.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Cảnh tối và đúng "đêm" nhất ngoài trời (độ sáng 40): có vạch qua đường, người bước sang phải ngay sát vạch, xe đỏ ló ra sau mũi bus với vệt đèn pha, phía xa là nhà mái đỏ mờ sương. Vệt đỏ phản chiếu dưới đuôi bus cho thấy đường ướt. Đúng S-01 hơn hầu hết ảnh, chỉ thiếu hạt mưa.
+- Nhận xét nhãn: `car` #6 (57×36, vis 0,457) bị mũi bus che nửa sau, box sát, nên giữ. `car` #2 (3×3, 7 px, vis 0,002) là nhiễu cạnh bánh sau: lọc. `person` #3 (33×117, độ sáng 10) tối nhưng viền vẫn đúng.
+- Cần cải thiện kịch bản: Lấy điểm và mức sáng này làm mốc cho S-01. Cho người bước hẳn lên vạch trắng để tăng tương phản, tăng mưa 42 → 70 và thêm ô hoặc áo mưa cho người đi bộ.
 
 ## 26. d5f2d73a.png
 
@@ -258,9 +258,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn d5f2d73a.png](../labels_carla/overlay/d5f2d73a.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Dưới cầu vượt thép vàng, cùng khu nhà chân gạch đỏ với ảnh 20. Người đi sang trái cạnh vạch làn, có bóng loang dưới chân; mặt đường ghép mảng có vệt nước sáng. Hành lang xa bên trái có đốm xe tí hon. Bối cảnh sáng hơn ban đêm thật (độ sáng 98).
+- Nhận xét nhãn: `car` #4 (9×4, 27 px) vis 1,00 nhưng nhỏ đến mức không đọc được: lọc theo diện tích chứ không thể dựa vào visibility. `person` #3 (48×146) và `bus` #1 (654×279) sát. Không thấy xe nào khác bị sót.
+- Cần cải thiện kịch bản: Kéo xe #4 lại gần 20–30 m trong hành lang bên trái (khoảng 40×30 px) để thành nhãn dùng được. Tránh chọn lại cùng khu với ảnh 20, đặt khoảng cách tối thiểu giữa các điểm spawn.
 
 ## 27. dc597ecd.png
 
@@ -268,9 +268,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn dc597ecd.png](../labels_carla/overlay/dc597ecd.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Tối nhất lô (độ sáng 31): tường chắn đen bên trái che đuôi bus, người đứng trước bánh sau gần như hòa vào nền đen, chỉ lộ cẳng chân nhờ vệt sáng dưới đất. Hai vạch vàng phản chiếu và đường bóng ướt cho cảm giác mưa tốt. Góc phải có tường cong sáng hơn hẳn phần còn lại.
+- Nhận xét nhãn: `person` #3 (29×131, độ sáng trong mask 7, vis 1,00) box sát nhưng mắt thường khó xác nhận ranh giới đầu; giữ làm ca khó, không dùng để đo độ chính xác box gán tay. `bus` #1 (492×243, vis 0,797): box bắt đầu ở mép tường (x = 342), đúng.
+- Cần cải thiện kịch bản: Bổ sung nguồn sáng ego (đèn pha cos) vì xe chạy đêm không thể tắt đèn. Cho người bước ra giữa hai bánh để vừa có che bởi tường ở một số frame vừa thấy được ở frame sau.
 
 ## 28. e04b23dc.png
 
@@ -278,9 +278,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn e04b23dc.png](../labels_carla/overlay/e04b23dc.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Đây là ảnh khớp "người ló ra ở mũi xe" nhất: người chính bước sang phải, gần như ra khỏi mép đầu bus. Có người thứ hai (áo kẻ, quần xanh) đứng quay lưng trên vỉa hè phía phải, không phải khuất sau bus. Chung cư bên phải giống ảnh 12. Đường sáng và gần khô, không thấy xe dù danh sách có 22.
+- Nhận xét nhãn: `person` #29 (40×92, vis 0,999) nhỏ hơn do xa hơn, box sát; là một trong hai ảnh của lô có hai người. `person` #3 (53×152) che một góc đầu bus, mask tách đúng. `bus` #1 (670×274, vis 0,98) ổn.
+- Cần cải thiện kịch bản: Giữ làm mẫu chính. Đổi người thứ hai sang đang bước xuống lòng đường, và cho người chính xuất hiện sớm hơn 0,5–1 giây để có chuỗi từ khuất, ló nửa người, đến lộ hết.
 
 ## 29. e2d4c819.png
 
@@ -288,9 +288,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn e2d4c819.png](../labels_carla/overlay/e2d4c819.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Giao lộ có đảo bo bên trái, đèn vàng ở góc trái và đèn đỏ phản chiếu trong kính bus. Người đi sang phải, đầu trùng mảng đen logo. Vệt đỏ dưới gầm bus gợi ý có xe phía sau bị che. Mặt đường chỗ khô chỗ bóng không đều, hạt mưa không thấy.
+- Nhận xét nhãn: `person` #3 (40×131, vis 1,00) và `bus` #1 (598×245, vis 0,982) sát. Không có `car` nào có box, xe phát ra vệt đỏ không lộ pixel nào nên null là đúng. Đèn giao thông và thùng rác xanh bên phải không thuộc lớp.
+- Cần cải thiện kịch bản: Xe sau bus cho vệt đèn đỏ mà không cho pixel: dời lệch 1,5–2 m sang trái để có nhãn car thật. Cho người tách khỏi mảng logo tối để đầu không lẫn nền.
 
 ## 30. f49a4e3a.png
 
@@ -298,9 +298,9 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 
 ![nhãn f49a4e3a.png](../labels_carla/overlay/f49a4e3a.png)
 
-- Hiện trạng: 
-- Nhận xét nhãn: 
-- Cần cải thiện kịch bản: 
+- Hiện trạng: Cùng khu tường đá và rào gạch đỏ với ảnh 13, lại một đốm đèn pha cháy trắng trên tường phải. Người đi sang phải cạnh vạch làn, đứng giữa thân xe và bánh trước. Dưới đuôi bus lộ hai bánh và vệt đỏ của xe con phía sau. Đường xám ẩm nhẹ, trời tối vừa.
+- Nhận xét nhãn: `car` #2 (81×11, vis 0,094) lộ hai bánh và gầm, nhận ra được là xe nhưng box không phủ thân: lọc ở ngưỡng vis < 0,2 hoặc gắn cờ `occluded`. `person` #3 (38×117, vis 1,00) sát. Trong 26 xe ở danh sách, chỉ chiếc này có pixel.
+- Cần cải thiện kịch bản: Khác biệt so với ảnh 13 quá nhỏ: giới hạn mỗi khu chỉ chọn tối đa 2 frame. Giảm đèn pha bus để tường không cháy, và cho xe #2 dừng lệch làn để lộ ít nhất nửa thân.
 
 ## Tổng kết cả lô
 
